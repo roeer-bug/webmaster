@@ -1,15 +1,21 @@
 <template>
   <div class="tiptap-editor">
     <div v-if="editor" class="menu-bar">
-      <button @click="editor.chain().focus().toggleBold().run()" :class="{ 'is-active': editor.isActive('bold') }">
+      <button
+        @click="editor.chain().focus().toggleBold().run()"
+        :class="{ 'is-active': editor.isActive('bold') }"
+      >
         <strong>B</strong>
       </button>
-      <button @click="editor.chain().focus().toggleItalic().run()" :class="{ 'is-active': editor.isActive('italic') }">
+      <button
+        @click="editor.chain().focus().toggleItalic().run()"
+        :class="{ 'is-active': editor.isActive('italic') }"
+      >
         <em>I</em>
       </button>
       <!-- 更多按钮 -->
     </div>
-    
+
     <editor-content :editor="editor" class="editor-content" />
   </div>
 </template>
@@ -30,14 +36,17 @@ const editor = useEditor({
   extensions: [StarterKit],
   onUpdate: () => {
     emit('update:modelValue', editor.value?.getHTML() || '')
-  }
+  },
 })
 
-watch(() => props.modelValue, (value) => {
-  if (value !== editor.value?.getHTML()) {
-    editor.value?.commands.setContent(value, undefined)
-  }
-})
+watch(
+  () => props.modelValue,
+  (value) => {
+    if (value !== editor.value?.getHTML()) {
+      editor.value?.commands.setContent(value, undefined)
+    }
+  },
+)
 
 onBeforeUnmount(() => {
   editor.value?.destroy()

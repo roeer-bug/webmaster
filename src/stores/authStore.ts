@@ -6,7 +6,7 @@ export const useAuthStore = defineStore('auth', () => {
   const token = ref(localStorage.getItem('admin_token') || '')
   const user = ref({
     name: '管理员',
-    role: 'admin'
+    role: 'admin',
   })
 
   const login = async (username: string, password: string) => {

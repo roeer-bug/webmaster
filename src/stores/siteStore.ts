@@ -5,13 +5,13 @@ export const useSiteStore = defineStore('site', {
     companyInfo: {
       name: '',
       description: '',
-      logo: ''
+      logo: '',
     },
     teamMembers: [] as TeamMember[],
     siteSettings: {
       seoTitle: '',
-      seoDescription: ''
-    }
+      seoDescription: '',
+    },
   }),
   actions: {
     async loadSiteData() {
@@ -23,6 +23,6 @@ export const useSiteStore = defineStore('site', {
       Object.assign(this.companyInfo, payload)
       // 自动保存到后端
       this.saveToBackend()
-    }
-  }
+    },
+  },
 })
